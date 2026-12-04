@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eng. Rafael Mendes | Automação Industrial & Programação de CLPs</title>
+  <style>
+    :root {
+      --bg-primary: #0b0f17;
+      --bg-secondary: #131a26;
+      --bg-card: #182132;
+      --bg-card-hover: #1e293d;
+      --border-color: #26334d;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --accent-blue: #0070f3;
+      --accent-cyan: #00d4ff;
+      --accent-green: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-red: #ef4444;
+      --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      --font-mono: 'Consolas', 'Fira Code', 'Courier New', monospace;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image: 
+        linear-gradient(to right, rgba(38, 51, 77, 0.15) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(38, 51, 77, 0.15) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Header / Navbar */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(11, 15, 23, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.5px;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .logo-badge {
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-weight: 800;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent-cyan);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.4rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-blue), #0051b3);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(0, 112, 243, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 212, 255, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border-color);
+      color: var(--text-primary);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+      background: rgba(0, 212, 255, 0.05);
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 8.5rem 1.5rem 5rem;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: var(--accent-green);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--accent-green);
+      border-radius: 50%;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.08rem;
+      margin-bottom: 2rem;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      border-top: 1px solid var(--border-color);
+      padding-top: 1.5rem;
+    }
+
+    .metric-item h3 {
+      font-family: var(--font-mono);
+      font-size: 1.65rem;
+      color: var(--accent-cyan);
+    }
+
+    .metric-item p {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    /* Interactive HMI Simulator Panel */
+    .hmi-panel {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      font-family: var(--font-mono);
+    }
+
+    .hmi-topbar {
+      background: #0d131f;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+    }
+
+    .hmi-title {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-secondary);
+    }
+
+    .hmi-leds {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .led {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.72rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .led-indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .led-run { background: var(--accent-green); box-shadow: 0 0 8px var(--accent-green); }
+    .led-stop { background: var(--accent-red); box-shadow: 0 0 8px var(--accent-red); }
+    .led-warn { background: var(--accent-amber); box-shadow: 0 0 8px var(--accent-amber); }
+
+    .hmi-body {
+      padding: 1.25rem;
+    }
+
+    .conveyor-box {
+      background: #090d14;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+
+    .conveyor-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.85rem;
+    }
+
+    .conveyor-track {
+      height: 54px;
+      background: repeating-linear-gradient(
+        90deg,
+        #151e2e,
+        #151e2e 18px,
+        #1e293d 18px,
+        #1e293d 20px
+      );
+      border-radius: 6px;
+      border: 1px solid #2c3b59;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .sensor-gate {
+      position: absolute;
+      right: 22%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: rgba(0, 212, 255, 0.4);
+      box-shadow: 0 0 8px var(--accent-cyan);
+    }
+
+    .sensor-label {
+      position: absolute;
+      right: calc(22% - 22px);
+      top: 2px;
+      font-size: 0.62rem;
+      color: var(--accent-cyan);
+    }
+
+    .workpiece {
+      position: absolute;
+      left: 5%;
+      width: 38px;
+      height: 34px;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: bold;
+      color: #05080f;
+      box-shadow: 0 0 12px rgba(0, 212, 255, 0.45);
+      transition: left 0.08s linear;
+    }
+
+    .hmi-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+
+    .stat-box {
+      background: #0d131f;
+      border: 1px solid var(--border-color);
+      padding: 0.65rem;
+      border-radius: 6px;
+    }
+
+    .stat-box span {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+    }
+
+    .stat-box strong {
+      font-size: 1.05rem;
+      color: var(--text-primary);
+    }
+
+    .hmi-controls {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .hmi-btn {
+      padding: 0.55rem 0.4rem;
+      border-radius: 5px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .hmi-btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-cyan);
+    }
+
+    .hmi-btn.active-mode {
+      background: rgba(0, 112, 243, 0.25);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    .hmi-btn.estop {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+    }
+
+    .hmi-btn.estop:hover {
+      background: rgba(239, 68, 68, 0.3);
+    }
+
+    .hmi-log {
+      background: #070a10;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 0.65rem;
+      font-size: 0.72rem;
+      color: #7dd3fc;
+      height: 76px;
+      overflow-y: auto;
+      line-height: 1.45;
+    }
+
+    /* Generic Sections */
+    section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem;
+    }
+
+    .section-header {
+      margin-bottom: 3rem;
+    }
+
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header h2 {
+      font-size: 2.1rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      max-width: 650px;
+    }
+
+    /* Experience Timeline (Volkswagen Focus) */
+    .vw-highlight {
+      background: linear-gradient(145deg, rgba(0, 112, 243, 0.12), rgba(19, 26, 38, 0.95));
+      border: 1px solid rgba(0, 212, 255, 0.35);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .vw-badge {
+      display: inline-block;
+      background: var(--accent-blue);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      margin-bottom: 0.75rem;
+    }
+
+    .vw-highlight h3 {
+      font-size: 1.45rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .vw-highlight p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      margin-bottom: 1rem;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tech-tag {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+    }
+
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .exp-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.75rem;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .exp-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-blue);
+    }
+
+    .exp-date {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent-cyan);
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+
+    .exp-card h4 {
+      font-size: 1.15rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .exp-company {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .exp-card ul {
+      padding-left: 1.15rem;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .exp-card li {
+      margin-bottom: 0.45rem;
+    }
+
+    /* Tech Stack Filterable Grid */
+    .filter-bar {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #fff;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1.4rem;
+      transition: all 0.25s ease;
+    }
+
+    .skill-card:hover {
+      border-color: var(--accent-cyan);
+      background: var(--bg-card-hover);
+    }
+
+    .skill-card.hidden {
+      display: none;
+    }
+
+    .skill-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .skill-top h4 {
+      font-size: 1.02rem;
+    }
+
+    .skill-level {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent-cyan);
+    }
+
+    .progress-bar {
+      height: 6px;
+      background: #0d131f;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 0.75rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+      border-radius: 999px;
+    }
+
+    .skill-card p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Case Studies */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .case-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .case-kpi {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--accent-green);
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 0.3rem 0.65rem;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+
+    .case-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .case-card p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Contact Section */
+    .contact-wrapper {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 2.5rem;
+    }
+
+    .contact-info h3 {
+      font-size: 1.6rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-info p {
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      font-size: 0.92rem;
+    }
+
+    .contact-list li strong {
+      color: var(--accent-cyan);
+      font-family: var(--font-mono);
+      display: inline-block;
+      width: 110px;
+    }
+
+    .form-group {
+      margin-bottom: 1.1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 0.4rem;
+      color: var(--text-secondary);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      background: #0b0f17;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent-cyan);
+    }
+
+    .form-feedback {
+      margin-top: 0.85rem;
+      font-size: 0.88rem;
+      font-family: var(--font-mono);
+      display: none;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 15, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--accent-cyan);
+      border-radius: 10px;
+      max-width: 560px;
+      width: 100%;
+      padding: 2rem;
+      position: relative;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .modal-close:hover {
+      color: #fff;
+      border-color: var(--accent-red);
+    }
+
+    footer {
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .hero, .contact-wrapper, .vw-highlight {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 2.3rem;
+      }
+      nav ul {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <span class="logo-badge">PLC // VASS</span>
+        <span>Eng. Rafael Mendes</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#experiencia">Experiência VW</a></li>
+          <li><a href="#stack">Stack Técnica</a></li>
+          <li><a href="#projetos">Cases Industriais</a></li>
+          <li><a href="#contato">Consultoria & Contato</a></li>
+        </ul>
+      </nav>
+      <a href="#contato" class="btn btn-primary">Solicitar Projeto</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div>
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        DISPONÍVEL PARA COMISSIONAMENTO & PROJETOS
+      </div>
+      <h1>Engenharia de <span>Automação & CLPs</span> em Alta Disponibilidade</h1>
+      <p>
+        Especialista Sênior em programação de CLPs Siemens, redes PROFINET/PROFIsafe e células robotizadas com sólida vivência nas linhas de montagem e estamparia da <strong>Volkswagen</strong>.
+      </p>
+      <div class="hero-actions">
+        <a href="#projetos" class="btn btn-primary">Ver Cases Técnicos</a>
+        <a href="#experiencia" class="btn btn-outline">Trajetória Automotiva</a>
+      </div>
+      <div class="hero-metrics">
+        <div class="metric-item">
+          <h3>+11 Anos</h3>
+          <p>Chão de fábrica & Linha Automotiva</p>
+        </div>
+        <div class="metric-item">
+          <h3>99,8%</h3>
+          <p>Disponibilidade OEE em células críticas</p>
+        </div>
+        <div class="metric-item">
+          <h3>VASS 05/06</h3>
+          <p>Padrão Volkswagen de Automação</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive HMI Simulator -->
+    <div class="hmi-panel" aria-label="Simulador IHM Industrial">
+      <div class="hmi-topbar">
+        <div class="hmi-title">
+          <strong>IHM_LINHA_VW_04</strong> | CPU S7-1517F
+        </div>
+        <div class="hmi-leds">
+          <div class="led"><span id="ledRun" class="led-indicator led-run"></span>RUN</div>
+          <div class="led"><span id="ledMode" class="led-indicator led-warn"></span><span id="modeText">AUTO</span></div>
+        </div>
+      </div>
+
+      <div class="hmi-body">
+        <div class="conveyor-box">
+          <div class="conveyor-header">
+            <span>ESTEIRA TRANSPORTADORA // DB102</span>
+            <span id="conveyorStatus" style="color: var(--accent-green);">CICLO ATIVO</span>
+          </div>
+          <div class="conveyor-track">
+            <span class="sensor-label">BG01 (OPT)</span>
+            <div class="sensor-gate"></div>
+            <div id="workpiece" class="workpiece">CHASSI</div>
+          </div>
+        </div>
+
+        <div class="hmi-stats">
+          <div class="stat-box">
+            <span>PEÇAS / TURNO</span>
+            <strong id="partCount">1.428</strong>
+          </div>
+          <div class="stat-box">
+            <span>CYCLE TIME</span>
+            <strong id="cycleTime">18.4 s</strong>
+          </div>
+          <div class="stat-box">
+            <span>SCAN CPU</span>
+            <strong id="scanTime">3.2 ms</strong>
+          </div>
+        </div>
+
+        <div class="hmi-controls">
+          <button id="btnToggleMode" class="hmi-btn active-mode">MODO: AUTO</button>
+          <button id="btnManualPulse" class="hmi-btn">PULSO MANUAL</button>
+          <button id="btnEstop" class="hmi-btn estop">PARADA / RESET</button>
+        </div>
+
+        <div id="hmiLog" class="hmi-log">
+          [10:20:01] OB1: Comunicação PROFINET IO sincronizada (0 falhas).<br>
+          [10:20:04] FB_VASS_Robot1: Intertravamento de segurança OK.<br>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section id="experiencia">
+    <div class="section-header">
+      <span class="section-tag">// HISTÓRICO PROFISSIONAL</span>
+      <h2>Experiência na Indústria Automotiva</h2>
+      <p>Atuação direta em implantação de novas linhas, retrofit de máquinas e redução drástica de MTTR em ambientes de produção contínua.</p>
+    </div>
+
+    <div class="vw-highlight">
+      <div>
+        <span class="vw-badge">DESTAQUE AUTOMOTIVO • VOLKSWAGEN</span>
+        <h3>Especialista em Automação & Padrão VASS — Planta São Bernardo / São José dos Pinhais</h3>
+        <p>
+          Liderança técnica no comissionamento de células de solda a ponto (Body Shop) e linhas de montagem final. Desenvolvimento de blocos padronizados em TIA Portal seguindo rigorosamente a arquitetura <strong>VASS (Volkswagen Audi Seat Skoda)</strong>, integração com robôs KUKA (KRC4) via PROFIsafe e diagnóstico avançado em WinCC.
+        </p>
+        <div class="tag-list">
+          <span class="tech-tag">TIA Portal V16/V18</span>
+          <span class="tech-tag">Padrão VASS</span>
+          <span class="tech-tag">S7-1500F Safety</span>
+          <span class="tech-tag">PROFINET / PROFIsafe</span>
+          <span class="tech-tag">KUKA KRC4</span>
+          <span class="tech-tag">Comissionamento Virtual</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-grid">
+      <div class="exp-card">
+        <span class="exp-date">2021 — ATUAL</span>
+        <h4>Engenheiro de Automação Sênior (Consultor)</h4>
+        <span class="exp-company">RM Industrial Systems • Projetos Automotivos & Tier-1</span>
+        <ul>
+          <li>Desenvolvimento de arquiteturas completas de CLP e SCADA para fornecedores sistemistas da Volkswagen e Stellantis.</li>
+          <li>Migração de plataformas legadas Siemens S7-300/400 para S7-1500 sem parada não programada de turno.</li>
+          <li>Mentoria técnica de equipes de manutenção elétrica e elaboração de documentação funcional (FDS).</li>
+        </ul>
+      </div>
+
+      <div class="exp-card">
+        <span class="exp-date">2017 — 2021</span>
+        <h4>Analista / Engenheiro de Controle e Automação</h4>
+        <span class="exp-company">Volkswagen do Brasil (Operações Industriais)</span>
+        <ul>
+          <li>Programação em LAD, FBD e SCL para linhas automatizadas de carroceria e transportadores aéreos (EMS).</li>
+          <li>Redução de 34% no tempo médio de reparo (MTTR) criando telas de diagnóstico guiado direto nas IHMs Siemens Comfort.</li>
+          <li>Validação de circuitos de segurança NR-12 / ISO 13849-1 (PLe / SIL 3).</li>
+        </ul>
+      </div>
+
+      <div class="exp-card">
+        <span class="exp-date">2014 — 2017</span>
+        <h4>Técnico Especialista em Automação</h4>
+        <span class="exp-company">AutomaTech Integração Industrial</span>
+        <ul>
+          <li>Montagem de painéis elétricos, parametrizacão de inversores SINAMICS G120/S120 e servoacionamentos.</li>
+          <li>Start-up em campo e testes FAT/SAT em máquinas especiais e células de paletização.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech Stack Section -->
+  <section id="stack">
+    <div class="section-header">
+      <span class="section-tag">// COMPETÊNCIAS TÉCNICAS</span>
+      <h2>Ecossistema de Hardware & Software</h2>
+      <p>Filtre por especialidade para visualizar as plataformas dominadas em campo.</p>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">Todos</button>
+      <button class="filter-btn" data-filter="clp">CLPs & IHM</button>
+      <button class="filter-btn" data-filter="redes">Redes Industriais</button>
+      <button class="filter-btn" data-filter="robotica">Robótica & Segurança</button>
+      <button class="filter-btn" data-filter="padroes">Padrões & Indústria 4.0</button>
+    </div>
+
+    <div class="skills-grid" id="skillsGrid">
+      <div class="skill-card" data-category="clp">
+        <div class="skill-top">
+          <h4>Siemens TIA Portal / Step 7</h4>
+          <span class="skill-level">98%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 98%;"></div></div>
+        <p>S7-1500, S7-1200, S7-300/400. Programação estruturada em SCL, LAD e FBD.</p>
+      </div>
+
+      <div class="skill-card" data-category="padroes">
+        <div class="skill-top">
+          <h4>Padrão VASS (Grupo VW)</h4>
+          <span class="skill-level">95%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 95%;"></div></div>
+        <p>Bibliotecas padrão Volkswagen, diagnóstico automático de falhas e estrutura de blocos.</p>
+      </div>
+
+      <div class="skill-card" data-category="redes">
+        <div class="skill-top">
+          <h4>PROFINET / PROFIBUS DP</h4>
+          <span class="skill-level">96%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 96%;"></div></div>
+        <p>Topologia IRT/RT, diagnóstico com Proneta, switches gerenciáveis Scalance e remotos ET200SP.</p>
+      </div>
+
+      <div class="skill-card" data-category="robotica">
+        <div class="skill-top">
+          <h4>Fail-Safe & NR-12 (PROFIsafe)</h4>
+          <span class="skill-level">94%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 94%;"></div></div>
+        <p>CPUs F, cortinas de luz, scanners a laser, intertravamento de portas e validação Safety.</p>
+      </div>
+
+      <div class="skill-card" data-category="clp">
+        <div class="skill-top">
+          <h4>WinCC Unified / Comfort</h4>
+          <span class="skill-level">92%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 92%;"></div></div>
+        <p>Interfaces de alta performance, scripts, faceplates e alarmística inteligente para operadores.</p>
+      </div>
+
+      <div class="skill-card" data-category="robotica">
+        <div class="skill-top">
+          <h4>Integração Robótica (KUKA / ABB)</h4>
+          <span class="skill-level">89%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 89%;"></div></div>
+        <p>Troca de sinais seguros, zonas de interferência e sincronismo CLP-Robô em células de solda.</p>
+      </div>
+
+      <div class="skill-card" data-category="clp">
+        <div class="skill-top">
+          <h4>Rockwell Studio 5000</h4>
+          <span class="skill-level">85%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 85%;"></div></div>
+        <p>ControlLogix / CompactLogix, redes EtherNet/IP e integração com FactoryTalk View.</p>
+      </div>
+
+      <div class="skill-card" data-category="padroes">
+        <div class="skill-top">
+          <h4>OPC UA & Rastreabilidade MES</h4>
+          <span class="skill-level">88%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 88%;"></div></div>
+        <p>Leitura RFID de carrocerias, envio de telemetria e apontamento de produção em tempo real.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Case Studies Section -->
+  <section id="projetos">
+    <div class="section-header">
+      <span class="section-tag">// RESULTADOS COMPROVADOS</span>
+      <h2>Cases de Engenharia</h2>
+      <p>Projetos reais implementados em ambiente automotivo e manufatura pesada.</p>
+    </div>
+
+    <div class="cases-grid">
+      <div class="case-card">
+        <div>
+          <span class="case-kpi">-38% Tempo de Ciclo</span>
+          <h3>Otimização de Célula de Solda Robotizada</h3>
+          <p>
+            Reestruturação da lógica de intertravamento entre 4 robôs KUKA e mesa giratória em linha de subconjuntos automotivos utilizando TIA Portal V17.
+          </p>
+        </div>
+        <button class="btn btn-outline" onclick="openCaseModal(0)">Ver Arquitetura Técnica</button>
+      </div>
+
+      <div class="case-card">
+        <div>
+          <span class="case-kpi">Zero Parada Não Planejada</span>
+          <h3>Retrofit S7-300 para S7-1500F em Transportador</h3>
+          <p>
+            Substituição completa do sistema de controle de um transportador aéreo de carrocerias durante parada programada de fim de semana, mantendo integração legado.
+          </p>
+        </div>
+        <button class="btn btn-outline" onclick="openCaseModal(1)">Ver Arquitetura Técnica</button>
+      </div>
+
+      <div class="case-card">
+        <div>
+          <span class="case-kpi">+22% OEE Global</span>
+          <h3>Diagnóstico Inteligente de Falhas na IHM</h3>
+          <p>
+            Implementação de matriz de diagnóstico dinâmico em WinCC que aponta exatamente o sensor, válvula ou inversor causador da parada sem necessidade de notebook.
+          </p>
+        </div>
+        <button class="btn btn-outline" onclick="openCaseModal(2)">Ver Arquitetura Técnica</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contato">
+    <div class="contact-wrapper">
+      <div class="contact-info">
+        <span class="section-tag">// VAMOS CONVERSAR</span>
+        <h3>Precisa de suporte especializado em Automação?</h3>
+        <p>
+          Atendimento para projetos turnkey, comissionamento em campo, adequação NR-12, padrão VASS ou suporte emergencial de parada de linha.
+        </p>
+        <ul class="contact-list">
+          <li><strong>BASE:</strong> Curitiba / São José dos Pinhais — PR (Atendimento Nacional)</li>
+          <li><strong>E-MAIL:</strong> rafael.mendes@rmautomacao.eng.br</li>
+          <li><strong>CREA-PR:</strong> 184.920/D</li>
+          <li><strong>IDIOMAS:</strong> Português, Inglês Técnico, Alemão Básico (VASS)</li>
+        </ul>
+      </div>
+
+      <form id="contactForm" novalidate>
+        <div class="form-group">
+          <label for="nome">Nome / Empresa</label>
+          <input type="text" id="nome" placeholder="Ex: Carlos Silva — Sistemista Automotiva" required>
+        </div>
+        <div class="form-group">
+          <label for="email">E-mail Corporativo</label>
+          <input type="email" id="email" placeholder="carlos@empresa.com.br" required>
+        </div>
+        <div class="form-group">
+          <label for="escopo">Tipo de Demanda</label>
+          <select id="escopo">
+            <option value="Comissionamento / Start-up">Comissionamento / Start-up de Linha</option>
+            <option value="Programação CLP / Padrão VASS">Programação CLP (Siemens / Padrão VASS)</option>
+            <option value="Retrofit & Migração">Retrofit & Migração de Plataforma</option>
+            <option value="Segurança NR-12 / PROFIsafe">Segurança NR-12 / PROFIsafe</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="mensagem">Detalhes Técnicos</label>
+          <textarea id="mensagem" rows="3" placeholder="Descreva brevemente a aplicação, CLP utilizado e prazo estimado..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar Solicitação Técnica</button>
+        <div id="formFeedback" class="form-feedback"></div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Eng. Rafael Mendes — Engenharia de Controle e Automação Industrial. Desenvolvido com HTML, CSS e JavaScript puros.</p>
+  </footer>
+
+  <!-- Case Detail Modal -->
+  <div id="caseModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeCaseModal()" aria-label="Fechar">✕</button>
+      <span id="modalTag" class="section-tag">ARQUITETURA DO PROJETO</span>
+      <h3 id="modalTitle" style="margin-bottom: 1rem;"></h3>
+      <p id="modalDesc" style="color: var(--text-secondary); margin-bottom: 1.25rem; font-size: 0.95rem;"></p>
+      <div style="background: #0b0f17; border: 1px solid var(--border-color); padding: 1rem; border-radius: 6px; font-family: var(--font-mono); font-size: 0.82rem; color: #cbd5e1;" id="modalSpecs"></div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. SIMULADOR IHM / CLP INTERATIVO
+    // ==========================================
+    const workpiece = document.getElementById('workpiece');
+    const partCountEl = document.getElementById('partCount');
+    const cycleTimeEl = document.getElementById('cycleTime');
+    const scanTimeEl = document.getElementById('scanTime');
+    const conveyorStatus = document.getElementById('conveyorStatus');
+    const ledRun = document.getElementById('ledRun');
+    const ledMode = document.getElementById('ledMode');
+    const modeText = document.getElementById('modeText');
+    const hmiLog = document.getElementById('hmiLog');
+
+    const btnToggleMode = document.getElementById('btnToggleMode');
+    const btnManualPulse = document.getElementById('btnManualPulse');
+    const btnEstop = document.getElementById('btnEstop');
+
+    let pos = 5;
+    let parts = 1428;
+    let isAuto = true;
+    let isStopped = false;
+    let sensorTriggered = false;
+
+    function addLog(msg, color = '#7dd3fc') {
+      const now = new Date();
+      const time = now.toTimeString().split(' ')[0];
+      const line = document.createElement('div');
+      line.style.color = color;
+      line.textContent = `[${time}] ${msg}`;
+      hmiLog.appendChild(line);
+      hmiLog.scrollTop = hmiLog.scrollHeight;
+    }
+
+    function advanceConveyor(step) {
+      if (isStopped) return;
+      pos += step;
+
+      // Sensor óptico em 72%
+      if (pos >= 72 && !sensorTriggered) {
+        sensorTriggered = true;
+        parts++;
+        partCountEl.textContent = parts.toLocaleString('pt-BR');
+        const randomCycle = (18.1 + Math.random() * 0.6).toFixed(1);
+        cycleTimeEl.textContent = `${randomCycle} s`;
+        addLog(`BG01: Peça #${parts} validada no posto de inspeção.`, '#34d399');
+      }
+
+      if (pos > 92) {
+        pos = 4;
+        sensorTriggered = false;
+      }
+
+      workpiece.style.left = `${pos}%`;
+      const scan = (2.9 + Math.random() * 0.7).toFixed(1);
+      scanTimeEl.textContent = `${scan} ms`;
+    }
+
+    setInterval(() => {
+      if (isAuto && !isStopped) {
+        advanceConveyor(2.2);
+      }
+    }, 80);
+
+    btnToggleMode.addEventListener('click', () => {
+      if (isStopped) {
+        addLog('FALHA: Libere a Parada de Emergência antes de trocar o modo.', '#f87171');
+        return;
+      }
+      isAuto = !isAuto;
+      btnToggleMode.textContent = isAuto ? 'MODO: AUTO' : 'MODO: MANUAL';
+      modeText.textContent = isAuto ? 'AUTO' : 'MAN';
+      conveyorStatus.textContent = isAuto ? 'CICLO ATIVO' : 'AGUARDANDO PULSO';
+      conveyorStatus.style.color = isAuto ? 'var(--accent-green)' : 'var(--accent-amber)';
+      addLog(`Seletora alterada para modo ${isAuto ? 'AUTOMÁTICO' : 'MANUAL'}.`);
+    });
+
+    btnManualPulse.addEventListener('click', () => {
+      if (isStopped) {
+        addLog('BLOQUEADO: Circuito PROFIsafe aberto.', '#f87171');
+        return;
+      }
+      if (isAuto) {
+        addLog('AVISO: Mude para MODO MANUAL para avanço passo-a-passo.', '#fbbf24');
+        return;
+      }
+      advanceConveyor(12);
+      addLog('JOG+: Pulso manual executado na esteira DB102.');
+    });
+
+    btnEstop.addEventListener('click', () => {
+      isStopped = !isStopped;
+      if (isStopped) {
+        ledRun.className = 'led-indicator led-stop';
+        conveyorStatus.textContent = 'EMERGÊNCIA ATIVA';
+        conveyorStatus.style.color = 'var(--accent-red)';
+        btnEstop.textContent = 'REARMAR SAFETY';
+        addLog('ALARME F001: Parada de emergência acionada! Saídas seguras desligadas.', '#f87171');
+      } else {
+        ledRun.className = 'led-indicator led-run';
+        conveyorStatus.textContent = isAuto ? 'CICLO ATIVO' : 'AGUARDANDO PULSO';
+        conveyorStatus.style.color = isAuto ? 'var(--accent-green)' : 'var(--accent-amber)';
+        btnEstop.textContent = 'PARADA / RESET';
+        addLog('RESET OK: Relé de segurança rearmado. Sistema pronto.', '#34d399');
+      }
+    });
+
+    // ==========================================
+    // 2. FILTRO DINÂMICO DE STACK TÉCNICA
+    // ==========================================
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const skillCards = document.querySelectorAll('.skill-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+        skillCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // ==========================================
+    // 3. MODAL DE CASES TÉCNICOS
+    // ==========================================
+    const casesData = [
+      {
+        title: 'Otimização de Célula de Solda Robotizada',
+        desc: 'Análise de diagrama de tempos (Gantt) dos movimentos simultâneos entre garra servoacionada e 4 robôs KUKA KR210, eliminando esperas desnecessárias em zonas compartilhadas.',
+        specs: '• CLP: Siemens S7-1517F-3 PN/DP\n• Padrão: VASS V05 (Blocos FB_Robot / FB_Clamp)\n• Rede: PROFINET IRT + PROFIsafe\n• Ganho real: Redução de 11,2s para 6,9s no tempo morto de troca'
+      },
+      {
+        title: 'Retrofit S7-300 para S7-1500F em Transportador',
+        desc: 'Migração de hardware obsoleto com criação de gateway PROFINET/PROFIBUS para manter remotas antigas operando temporariamente até a segunda fase do projeto.',
+        specs: '• Hardware Antigo: CPU 315-2 DP\n• Hardware Novo: CPU 1516F-3 PN/DP + ET200SP\n• Inversores: 18x SINAMICS G120 via Telegrama 352\n• Tempo de comissionamento em campo: 38 horas contínuas'
+      },
+      {
+        title: 'Diagnóstico Inteligente de Falhas na IHM',
+        desc: 'Desenvolvimento de blocos em SCL que monitoram timeout de cilindros pneumáticos e sensores indutivos, exibindo foto da localização física e código elétrico na IHM.',
+        specs: '• IHM: Siemens TP1200 Comfort\n• Linguagem: SCL + Alarmes ProDiag\n• Impacto: Redução de 45% no tempo de busca de falhas pelo time de turno'
+      }
+    ];
+
+    const caseModal = document.getElementById('caseModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalSpecs = document.getElementById('modalSpecs');
+
+    function openCaseModal(index) {
+      const data = casesData[index];
+      modalTitle.textContent = data.title;
+      modalDesc.textContent = data.desc;
+      modalSpecs.innerHTML = data.specs.replace(/\n/g, '<br>');
+      caseModal.classList.add('open');
+    }
+
+    function closeCaseModal() {
+      caseModal.classList.remove('open');
+    }
+
+    caseModal.addEventListener('click', (e) => {
+      if (e.target === caseModal) closeCaseModal();
+    });
+
+    // ==========================================
+    // 4. VALIDAÇÃO DO FORMULÁRIO DE CONTATO
+    // ==========================================
+    const contactForm = document.getElementById('contactForm');
+    const formFeedback = document.getElementById('formFeedback');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nome = document.getElementById('nome').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const mensagem = document.getElementById('mensagem').value.trim();
+
+      formFeedback.style.display = 'block';
+
+      if (!nome || !email || !email.includes('@') || !mensagem) {
+        formFeedback.style.color = 'var(--accent-red)';
+        formFeedback.textContent = '[ERRO] Preencha todos os campos obrigatórios com um e-mail válido.';
+        return;
+      }
+
+      formFeedback.style.color = 'var(--accent-green)';
+      formFeedback.textContent = `[OK] Solicitação registrada para ${nome}. Retorno técnico em até 24h úteis.`;
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
